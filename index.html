@@ -3,522 +3,556 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>UDOY — The Corporate Chronicle</title>
+<title>Nuzhab Hossain Udoy — The Corporate Chronicle</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
   --gold:#C9A84C;--gold-light:#E8D08A;--ink:#0A0A0A;--cream:#F5F0E8;
-  --warm-white:#FAF7F2;--charcoal:#1C1C1C;--mid:#888;--red-accent:#8B1A1A;
+  --white:#FAF7F2;--dark:#1C1C1C;--mid:#888;--red:#8B1A1A;
 }
-html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);}
-#mag{position:fixed;inset:0;}
-.page{
-  position:absolute;inset:0;width:100%;height:100%;overflow:hidden;
-  will-change:transform,opacity;
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'DM Sans',sans-serif;}
+#stage{position:fixed;inset:0;overflow:hidden;}
+
+/* ── PAGES ── */
+.pg{
+  position:absolute;inset:0;
+  /* default: hidden below */
+  transform:translateY(100%);
+  transition:transform 0.72s cubic-bezier(0.86,0,0.07,1);
+  /* each page clips its own overflow */
+  overflow:hidden;
 }
-#hint{
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);
-  z-index:999;display:flex;flex-direction:column;align-items:center;gap:6px;
-  color:var(--gold);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;
-  animation:ph 2s ease-in-out infinite;pointer-events:none;transition:opacity 0.5s;
+.pg.CURRENT { transform:translateY(0); }
+.pg.ABOVE   { transform:translateY(-100%); }
+/* BELOW is default (translateY(100%)) */
+
+/* ── ENTRY ANIMATIONS: only fire when .ENTER class is added ── */
+.pg.ENTER .e1{animation:slideUp 0.6s 0.05s both ease;}
+.pg.ENTER .e2{animation:slideUp 0.6s 0.15s both ease;}
+.pg.ENTER .e3{animation:slideUp 0.6s 0.25s both ease;}
+.pg.ENTER .e4{animation:slideUp 0.6s 0.35s both ease;}
+.pg.ENTER .e5{animation:slideUp 0.6s 0.45s both ease;}
+.pg.ENTER .e6{animation:slideUp 0.6s 0.55s both ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── DOTS ── */
+#nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.nd{width:7px;height:7px;border-radius:50%;background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.4);cursor:pointer;transition:all .3s;}
+.nd.on{background:var(--gold);transform:scale(1.5);}
+
+/* ── SCROLL HINT ── */
+#shint{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:9999;display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  pointer-events:none;transition:opacity .4s;
 }
-#hint .arr{width:16px;height:16px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:ba 1.5s ease-in-out infinite;}
-@keyframes ph{0%,100%{opacity:.5;}50%{opacity:1;}}
-@keyframes ba{0%,100%{transform:rotate(45deg);}50%{transform:rotate(45deg) translate(3px,3px);}}
-#dots{
-  position:fixed;right:24px;top:50%;transform:translateY(-50%);
-  z-index:999;display:flex;flex-direction:column;align-items:center;gap:10px;
-}
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.4);
-  cursor:pointer;transition:all .3s;
-}
-.dot.on{background:var(--gold);transform:scale(1.5);}
-.dot:hover{background:var(--gold-light);}
-@keyframes fsu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
-.ain{animation:fsu .75s ease both;}
+#shint .arw{width:14px;height:14px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:bounce .9s ease-in-out infinite alternate;}
+@keyframes bounce{from{transform:rotate(45deg) translateY(0);}to{transform:rotate(45deg) translate(3px,3px);}}
+
+/* scrollbars gone */
 *::-webkit-scrollbar{display:none;}*{scrollbar-width:none;}
 
-/* PAGE 1 COVER */
+/* ═══════════════════════════════
+   PAGE 1 — COVER
+═══════════════════════════════ */
 #p1{background:var(--ink);}
-#p1 .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,#1a1005 0%,#0a0a0a 70%);}
-#p1 .gl{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(201,168,76,.04) 60px,rgba(201,168,76,.04) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(201,168,76,.03) 60px,rgba(201,168,76,.03) 61px);}
-#p1 .mast{position:absolute;top:0;left:0;right:0;padding:26px 50px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,168,76,.2);z-index:10;}
-#p1 .mn{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:8px;color:var(--gold);}
-#p1 .ii{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:3px;color:rgba(201,168,76,.5);text-transform:uppercase;}
-#p1 .ci{position:absolute;right:0;top:0;bottom:0;width:52%;object-fit:cover;object-position:center top;filter:grayscale(15%) contrast(1.1);}
-#p1 .co{position:absolute;right:0;top:0;bottom:0;width:52%;background:linear-gradient(to right,var(--ink) 0%,transparent 28%,transparent 80%,rgba(10,10,10,.4) 100%);}
-#p1 .ct{position:absolute;left:50px;bottom:80px;width:47%;z-index:10;}
-#p1 .ctag{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);border-left:2px solid var(--gold);padding-left:12px;margin-bottom:18px;display:block;}
-#p1 .cname{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,7vw,94px);color:var(--cream);line-height:.95;margin-bottom:18px;}
-#p1 .cname span{color:var(--gold);}
-#p1 .csub{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:rgba(245,240,232,.6);line-height:1.5;max-width:300px;margin-bottom:26px;}
-#p1 .cdiv{width:55px;height:1px;background:var(--gold);margin-bottom:26px;}
-#p1 .ctgl{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.65);}
-#p1 .vol{position:absolute;top:50%;right:54%;transform:translateY(-50%) rotate(-90deg);font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:6px;color:rgba(201,168,76,.2);white-space:nowrap;}
+#p1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 32% 55%,#1c1100 0%,#000 70%);z-index:0;}
+#p1 .grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 58px,rgba(201,168,76,.04) 58px,rgba(201,168,76,.04) 59px),repeating-linear-gradient(90deg,transparent,transparent 58px,rgba(201,168,76,.03) 58px,rgba(201,168,76,.03) 59px);z-index:0;}
+#p1 .photo{position:absolute;right:0;top:0;bottom:0;width:52%;object-fit:cover;object-position:center top;z-index:1;}
+#p1 .fade{position:absolute;right:0;top:0;bottom:0;width:52%;background:linear-gradient(to right,var(--ink) 0%,transparent 25%,transparent 78%,rgba(0,0,0,.45) 100%);z-index:2;}
+#p1 .top{position:absolute;top:0;left:0;right:0;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,76,.18);z-index:5;}
+#p1 .mag-t{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:8px;color:var(--gold);}
+#p1 .iss{font-size:9px;letter-spacing:4px;color:rgba(201,168,76,.45);text-transform:uppercase;}
+#p1 .body{position:absolute;left:48px;bottom:72px;width:46%;z-index:5;}
+#p1 .tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);padding-left:12px;border-left:2px solid var(--gold);margin-bottom:16px;display:block;}
+#p1 .name{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7.5vw,100px);color:var(--cream);line-height:.92;margin-bottom:16px;}
+#p1 .name span{color:var(--gold);}
+#p1 .rule{width:52px;height:1px;background:var(--gold);margin-bottom:18px;}
+#p1 .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(245,240,232,.6);line-height:1.55;max-width:290px;margin-bottom:22px;}
+#p1 .kws{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.55);}
+#p1 .vol{position:absolute;top:50%;right:54%;transform:translateY(-50%) rotate(-90deg);font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:7px;color:rgba(201,168,76,.18);white-space:nowrap;z-index:5;}
 
-/* PAGE 2 LEADERSHIP */
+/* ═══════════════════════════════
+   PAGE 2 — LEADERSHIP
+═══════════════════════════════ */
 #p2{background:var(--cream);}
-#p2 .tb{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--gold),var(--red-accent),var(--gold));}
-#p2 .sb{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);}
-#p2 .ly{position:absolute;inset:0;display:flex;}
-#p2 .lc{width:56%;padding:65px 40px 60px 60px;display:flex;flex-direction:column;justify-content:center;}
-#p2 .rc{width:44%;position:relative;}
-#p2 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--red-accent);margin-bottom:12px;}
-#p2 .hl{font-family:'Playfair Display',serif;font-size:clamp(30px,3.5vw,50px);font-weight:900;color:var(--ink);line-height:1.08;margin-bottom:20px;}
-#p2 .hl em{font-style:italic;color:var(--red-accent);}
-#p2 .gr{width:46px;height:3px;background:var(--gold);margin-bottom:22px;}
-#p2 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.9;color:#2a2a2a;column-count:2;column-gap:22px;}
-#p2 .pq{font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,23px);font-style:italic;color:var(--red-accent);line-height:1.4;margin:24px 0;border-left:3px solid var(--gold);padding-left:16px;column-span:all;}
-#p2 .pn{position:absolute;bottom:26px;left:60px;font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:4px;color:rgba(0,0,0,.22);}
-#p2 .imf{position:absolute;bottom:40px;right:28px;width:76%;aspect-ratio:3/4;overflow:hidden;box-shadow:-7px 7px 28px rgba(0,0,0,.18);}
-#p2 .imf::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,transparent 60%,rgba(245,240,232,.12) 100%);}
-#p2 .imf img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p2 .imc{position:absolute;bottom:-24px;left:0;right:0;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);text-align:center;}
+#p2 .accent-top{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--red),var(--gold));z-index:5;}
+#p2 .accent-left{position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--gold);z-index:5;}
+#p2 .photo{position:absolute;bottom:0;right:0;width:42%;height:90%;object-fit:cover;object-position:top;z-index:1;}
+#p2 .fade{position:absolute;bottom:0;right:0;width:42%;height:90%;background:linear-gradient(to right,var(--cream) 0%,transparent 22%,transparent 80%,rgba(245,240,232,.6) 100%);z-index:2;}
+#p2 .content{position:absolute;top:0;left:0;bottom:0;width:60%;padding:62px 40px 62px 56px;display:flex;flex-direction:column;justify-content:center;z-index:5;}
+#p2 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--red);}
+#p2 .hl{font-family:'Playfair Display',serif;font-size:clamp(30px,3.5vw,50px);font-weight:900;color:var(--ink);line-height:1.06;margin:12px 0 16px;}
+#p2 .hl em{font-style:italic;color:var(--red);}
+#p2 .rule{width:44px;height:3px;background:var(--gold);margin-bottom:18px;}
+#p2 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.9;color:#2a2a2a;column-count:2;column-gap:20px;}
+#p2 .pq{font-family:'Playfair Display',serif;font-size:clamp(16px,1.7vw,21px);font-style:italic;color:var(--red);border-left:3px solid var(--gold);padding-left:14px;margin:20px 0;column-span:all;line-height:1.45;}
+#p2 .pgn{position:absolute;bottom:24px;left:56px;font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:4px;color:rgba(0,0,0,.2);}
 
-/* PAGE 3 STRATEGY */
-#p3{background:var(--charcoal);}
-#p3 .ab{position:absolute;top:0;right:0;width:42%;height:100%;background:linear-gradient(135deg,#1a1005 0%,#0f0c04 100%);}
-#p3 .ip{position:absolute;top:55px;left:28px;width:38%;aspect-ratio:4/5;overflow:hidden;box-shadow:8px 8px 38px rgba(0,0,0,.6);}
-#p3 .ip img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p3 .ip::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,168,76,.2);pointer-events:none;}
-#p3 .ta{position:absolute;top:55px;right:0;width:56%;padding:0 46px 0 26px;display:flex;flex-direction:column;justify-content:flex-start;height:calc(100% - 110px);}
-#p3 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p3 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,2.8vw,44px);font-weight:700;color:var(--cream);line-height:1.12;margin-bottom:18px;}
+/* ═══════════════════════════════
+   PAGE 3 — STRATEGY
+═══════════════════════════════ */
+#p3{background:var(--dark);}
+#p3 .accent{position:absolute;top:0;right:0;width:40%;height:100%;background:linear-gradient(135deg,#1a1003,#0c0900);z-index:0;}
+#p3 .photo{position:absolute;top:52px;left:24px;width:38%;aspect-ratio:4/5;object-fit:cover;object-position:top;z-index:2;box-shadow:8px 8px 36px rgba(0,0,0,.65);}
+#p3 .photo-border{position:absolute;top:52px;left:24px;width:38%;aspect-ratio:4/5;border:1px solid rgba(201,168,76,.2);z-index:3;pointer-events:none;}
+#p3 .content{position:absolute;top:52px;right:0;width:57%;padding:0 44px 0 22px;height:calc(100% - 104px);display:flex;flex-direction:column;justify-content:flex-start;z-index:5;overflow:hidden;}
+#p3 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p3 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,2.8vw,42px);font-weight:700;color:var(--cream);line-height:1.1;margin:12px 0 16px;}
 #p3 .hl em{color:var(--gold);font-style:italic;}
-#p3 .gr{width:38px;height:2px;background:var(--gold);margin-bottom:20px;}
-#p3 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:rgba(245,240,232,.72);flex:1;overflow-y:auto;}
-#p3 .sr{display:flex;gap:28px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(201,168,76,.2);}
-#p3 .sn{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--gold);}
-#p3 .slb{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.35);}
+#p3 .rule{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+#p3 .body{font-family:'Cormorant Garamond',serif;font-size:15.5px;line-height:1.88;color:rgba(245,240,232,.7);flex:1;overflow:hidden;}
+#p3 .stats{display:flex;gap:26px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(201,168,76,.18);flex-shrink:0;}
+#p3 .sn{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);}
+#p3 .sl2{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,.35);}
 
-/* PAGE 4 INNOVATION */
-#p4{background:var(--warm-white);}
-#p4 .dc{position:absolute;bottom:0;left:0;right:0;height:44%;background:var(--ink);clip-path:polygon(0 38%,100% 0%,100% 100%,0 100%);}
-#p4 .fi{position:absolute;top:28px;right:38px;width:43%;aspect-ratio:2/3;overflow:hidden;box-shadow:10px 10px 46px rgba(0,0,0,.22);}
-#p4 .fi img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p4 .fi::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(170deg,transparent 50%,rgba(10,10,10,.38) 100%);}
-#p4 .tb2{position:absolute;left:46px;top:46px;width:48%;z-index:10;}
-#p4 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p4 .hl{font-family:'Playfair Display',serif;font-size:clamp(28px,3.4vw,52px);font-weight:900;color:var(--ink);line-height:1.06;margin-bottom:20px;}
+/* ═══════════════════════════════
+   PAGE 4 — INNOVATION
+═══════════════════════════════ */
+#p4{background:var(--white);}
+#p4 .diag{position:absolute;bottom:0;left:0;right:0;height:42%;background:var(--ink);clip-path:polygon(0 36%,100% 0,100% 100%,0 100%);z-index:0;}
+#p4 .photo{position:absolute;top:24px;right:36px;width:43%;aspect-ratio:2/3;object-fit:cover;object-position:top;z-index:2;box-shadow:10px 10px 44px rgba(0,0,0,.2);}
+#p4 .photo::after{content:'';}
+#p4 .pfade{position:absolute;top:24px;right:36px;width:43%;aspect-ratio:2/3;background:linear-gradient(165deg,transparent 55%,rgba(10,10,10,.35) 100%);z-index:3;pointer-events:none;}
+#p4 .content{position:absolute;top:44px;left:44px;width:49%;z-index:5;}
+#p4 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p4 .hl{font-family:'Playfair Display',serif;font-size:clamp(28px,3.4vw,52px);font-weight:900;color:var(--ink);line-height:1.04;margin:12px 0 18px;}
 #p4 .hl em{color:var(--gold);font-style:italic;}
-#p4 .ru{width:42px;height:2px;background:var(--ink);margin-bottom:18px;}
-#p4 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#333;max-height:38vh;overflow-y:auto;}
-#p4 .bbt{position:absolute;bottom:38px;left:46px;right:50%;z-index:10;}
-#p4 .bbq{font-family:'Playfair Display',serif;font-size:clamp(16px,1.9vw,24px);font-style:italic;color:var(--cream);line-height:1.5;}
-#p4 .bba{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,.45);margin-top:10px;}
+#p4 .rule{width:40px;height:2px;background:var(--ink);margin-bottom:16px;}
+#p4 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#333;max-height:36vh;overflow:hidden;}
+#p4 .qblock{position:absolute;bottom:32px;left:44px;right:52%;z-index:5;}
+#p4 .q{font-family:'Playfair Display',serif;font-size:clamp(15px,1.7vw,22px);font-style:italic;color:var(--cream);line-height:1.5;}
+#p4 .qa{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,.42);margin-top:8px;}
 
-/* PAGE 5 CULTURE */
+/* ═══════════════════════════════
+   PAGE 5 — CULTURE
+═══════════════════════════════ */
 #p5{background:var(--ink);}
-#p5 .bm{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#1a0f00 0%,#0a0a0a 60%);}
-#p5 .ly{position:absolute;inset:0;display:flex;}
-#p5 .il{width:40%;position:relative;overflow:hidden;}
-#p5 .il img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(8%);}
-#p5 .il::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.08) 0%,rgba(10,10,10,.58) 100%);}
-#p5 .cr{width:60%;padding:68px 58px 58px 48px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
-#p5 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p5 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,48px);font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:18px;}
+#p5::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 68% 28%,#1c1100,#000 62%);z-index:0;}
+#p5 .photo{position:absolute;top:0;left:0;bottom:0;width:40%;object-fit:cover;object-position:top;z-index:1;}
+#p5 .pfade{position:absolute;top:0;left:0;bottom:0;width:40%;background:linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 100%);z-index:2;}
+#p5 .content{position:absolute;top:0;right:0;bottom:0;width:62%;padding:66px 56px 56px 44px;display:flex;flex-direction:column;justify-content:center;z-index:5;}
+#p5 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p5 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,46px);font-weight:900;color:var(--cream);line-height:1.08;margin:12px 0 16px;}
 #p5 .hl em{color:var(--gold);font-style:italic;}
-#p5 .ru{width:38px;height:2px;background:var(--gold);margin-bottom:20px;}
-#p5 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:rgba(245,240,232,.68);}
-#p5 .fl{margin-top:22px;display:flex;flex-direction:column;gap:11px;}
-#p5 .fi2{display:flex;align-items:flex-start;gap:11px;}
-#p5 .fd{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:8px;flex-shrink:0;}
-#p5 .ft{font-family:'DM Sans',sans-serif;font-size:13px;color:rgba(245,240,232,.58);line-height:1.6;}
+#p5 .rule{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+#p5 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:rgba(245,240,232,.68);}
+#p5 .list{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
+#p5 .li{display:flex;align-items:flex-start;gap:10px;}
+#p5 .dot2{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:8px;flex-shrink:0;}
+#p5 .lt{font-size:13px;color:rgba(245,240,232,.55);line-height:1.55;}
 
-/* PAGE 6 FINANCE */
+/* ═══════════════════════════════
+   PAGE 6 — FINANCE
+═══════════════════════════════ */
 #p6{background:var(--cream);}
-#p6 .tb{position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold);}
-#p6 .fbi{position:absolute;right:0;bottom:0;top:5px;width:50%;overflow:hidden;}
-#p6 .fbi img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p6 .fbi::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to right,var(--cream) 0%,transparent 28%);}
-#p6 .tz{position:absolute;left:0;top:5px;width:61%;padding:68px 46px 58px 58px;z-index:5;}
-#p6 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p6 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,3.4vw,50px);font-weight:900;color:var(--ink);line-height:1.08;margin-bottom:20px;}
-#p6 .hl em{color:var(--red-accent);font-style:italic;}
-#p6 .ru{width:42px;height:2px;background:var(--gold);margin-bottom:20px;}
-#p6 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#2a2a2a;}
-#p6 .hb{margin-top:22px;padding:18px 22px;border:1px solid var(--gold);background:rgba(201,168,76,.05);}
-#p6 .hbt{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--ink);line-height:1.6;}
+#p6 .gold-bar{position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold);z-index:5;}
+#p6 .photo{position:absolute;top:5px;right:0;bottom:0;width:46%;object-fit:cover;object-position:top;z-index:1;}
+#p6 .pfade{position:absolute;top:5px;right:0;bottom:0;width:46%;background:linear-gradient(to right,var(--cream) 0%,transparent 26%);z-index:2;}
+#p6 .content{position:absolute;top:5px;left:0;bottom:0;width:60%;padding:64px 44px 56px 56px;z-index:5;}
+#p6 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p6 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,3.3vw,48px);font-weight:900;color:var(--ink);line-height:1.06;margin:12px 0 16px;}
+#p6 .hl em{color:var(--red);font-style:italic;}
+#p6 .rule{width:40px;height:2px;background:var(--gold);margin-bottom:18px;}
+#p6 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#2a2a2a;}
+#p6 .hbox{margin-top:20px;padding:16px 20px;border:1px solid var(--gold);background:rgba(201,168,76,.05);}
+#p6 .hq{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.6;}
 
-/* PAGE 7 GLOBAL */
-#p7{background:var(--charcoal);}
-#p7 .itr{position:absolute;top:0;right:0;width:44%;height:55%;overflow:hidden;}
-#p7 .itr img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p7 .itr::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom-left,transparent 40%,var(--charcoal) 100%);}
-#p7 .tbl{position:absolute;left:58px;top:58px;width:50%;z-index:5;}
-#p7 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p7 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,2.8vw,46px);font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:18px;}
+/* ═══════════════════════════════
+   PAGE 7 — GLOBAL
+═══════════════════════════════ */
+#p7{background:var(--dark);}
+#p7 .photo{position:absolute;top:0;right:0;width:44%;height:56%;object-fit:cover;object-position:top;z-index:1;}
+#p7 .pfade{position:absolute;top:0;right:0;width:44%;height:56%;background:linear-gradient(to bottom-left,transparent 38%,var(--dark) 100%);z-index:2;}
+#p7 .content{position:absolute;top:54px;left:56px;width:52%;z-index:5;}
+#p7 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p7 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,2.8vw,44px);font-weight:900;color:var(--cream);line-height:1.08;margin:12px 0 16px;}
 #p7 .hl em{color:var(--gold);font-style:italic;}
-#p7 .ru{width:38px;height:2px;background:var(--gold);margin-bottom:20px;}
-#p7 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:rgba(245,240,232,.68);}
-#p7 .bs{position:absolute;bottom:0;left:0;right:0;height:30%;display:flex;align-items:center;background:var(--gold);padding:0 58px;overflow:hidden;}
-#p7 .tk{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,80px);color:var(--ink);letter-spacing:6px;white-space:nowrap;animation:tm 12s linear infinite;}
-@keyframes tm{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+#p7 .rule{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+#p7 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:rgba(245,240,232,.68);}
+#p7 .ticker-wrap{position:absolute;bottom:0;left:0;right:0;height:28%;background:var(--gold);display:flex;align-items:center;overflow:hidden;z-index:5;}
+#p7 .ticker{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,78px);color:var(--ink);letter-spacing:6px;white-space:nowrap;animation:tick 14s linear infinite;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 
-/* PAGE 8 CHARACTER */
-#p8{background:var(--warm-white);}
-#p8 .fbl{position:absolute;left:0;top:0;bottom:0;width:55%;overflow:hidden;}
-#p8 .fbl img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p8 .fbl::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 68%,var(--warm-white) 100%);}
-#p8 .ts{position:absolute;right:0;top:0;bottom:0;width:50%;padding:68px 58px 58px 46px;display:flex;flex-direction:column;justify-content:center;z-index:5;}
-#p8 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p8 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,46px);font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:18px;}
-#p8 .hl em{color:var(--red-accent);font-style:italic;}
-#p8 .ru{width:38px;height:2px;background:var(--gold);margin-bottom:20px;}
-#p8 .bt{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#2a2a2a;}
-#p8 .tl{margin-top:26px;padding-top:20px;border-top:1px solid rgba(0,0,0,.1);font-family:'Playfair Display',serif;font-size:clamp(16px,1.7vw,21px);font-style:italic;color:var(--red-accent);line-height:1.5;}
+/* ═══════════════════════════════
+   PAGE 8 — CHARACTER
+═══════════════════════════════ */
+#p8{background:var(--white);}
+#p8 .photo{position:absolute;top:0;left:0;bottom:0;width:52%;object-fit:cover;object-position:top;z-index:1;}
+#p8 .pfade{position:absolute;top:0;left:0;bottom:0;width:52%;background:linear-gradient(to right,transparent 65%,var(--white) 100%);z-index:2;}
+#p8 .content{position:absolute;top:0;right:0;bottom:0;width:52%;padding:66px 56px 56px 44px;display:flex;flex-direction:column;justify-content:center;z-index:5;}
+#p8 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p8 .hl{font-family:'Playfair Display',serif;font-size:clamp(26px,2.9vw,44px);font-weight:900;color:var(--ink);line-height:1.08;margin:12px 0 16px;}
+#p8 .hl em{color:var(--red);font-style:italic;}
+#p8 .rule{width:36px;height:2px;background:var(--gold);margin-bottom:18px;}
+#p8 .body{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.88;color:#2a2a2a;}
+#p8 .tl{margin-top:24px;padding-top:18px;border-top:1px solid rgba(0,0,0,.1);font-family:'Playfair Display',serif;font-size:clamp(15px,1.6vw,20px);font-style:italic;color:var(--red);line-height:1.5;}
 
-/* PAGE 9 LEGACY */
+/* ═══════════════════════════════
+   PAGE 9 — LEGACY
+═══════════════════════════════ */
 #p9{background:var(--ink);}
-#p9 .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#1a0f00 0%,#0a0a0a 70%);}
-#p9 .imf{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:32%;aspect-ratio:3/4;overflow:hidden;box-shadow:0 -18px 70px rgba(201,168,76,.14);}
-#p9 .imf img{width:100%;height:100%;object-fit:cover;object-position:top;}
-#p9 .imf::before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(10,10,10,.28) 0%,transparent 28%,rgba(10,10,10,.65) 100%);}
-#p9 .tt{position:absolute;top:58px;left:0;right:0;text-align:center;z-index:5;padding:0 58px;}
-#p9 .sl{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-#p9 .hl{font-family:'Playfair Display',serif;font-size:clamp(28px,3.8vw,60px);font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:14px;}
+#p9::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#1c1100,#000 68%);z-index:0;}
+#p9 .photo{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:30%;aspect-ratio:3/4;object-fit:cover;object-position:top;z-index:2;box-shadow:0 -16px 60px rgba(201,168,76,.12);}
+#p9 .pfade{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:30%;aspect-ratio:3/4;background:linear-gradient(to bottom,rgba(0,0,0,.25) 0%,transparent 25%,rgba(0,0,0,.6) 100%);z-index:3;pointer-events:none;}
+#p9 .content{position:absolute;top:0;left:0;right:0;z-index:5;text-align:center;padding:54px 56px 0;}
+#p9 .sl{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);}
+#p9 .hl{font-family:'Playfair Display',serif;font-size:clamp(28px,3.8vw,56px);font-weight:900;color:var(--cream);line-height:1.06;margin:12px 0;}
 #p9 .hl em{color:var(--gold);font-style:italic;}
-#p9 .sub{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(245,240,232,.48);max-width:480px;margin:0 auto 24px;line-height:1.7;}
-#p9 .gline{width:75px;height:1px;background:var(--gold);margin:0 auto 24px;}
-#p9 .para{font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.88;color:rgba(245,240,232,.62);max-width:680px;margin:0 auto;column-count:2;column-gap:26px;text-align:left;}
-#p9 .bl{position:absolute;bottom:36px;left:48px;z-index:5;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.35);}
-#p9 .br{position:absolute;bottom:36px;right:48px;z-index:5;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.35);text-align:right;}
+#p9 .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(245,240,232,.45);max-width:440px;margin:0 auto 20px;line-height:1.65;}
+#p9 .gline{width:68px;height:1px;background:var(--gold);margin:0 auto 22px;}
+#p9 .para{font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.88;color:rgba(245,240,232,.6);max-width:660px;margin:0 auto;column-count:2;column-gap:24px;text-align:left;}
+#p9 .footer{position:absolute;bottom:22px;left:48px;right:48px;display:flex;justify-content:space-between;z-index:5;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.3);}
 
-/* PAGE 10 BACK COVER */
+/* ═══════════════════════════════
+   PAGE 10 — BACK COVER
+═══════════════════════════════ */
 #p10{background:var(--ink);}
-#p10 .bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:brightness(.3) contrast(1.1);}
-#p10 .ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,.72) 0%,rgba(26,15,0,.5) 100%);}
-#p10 .cc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;padding:60px;text-align:center;}
-#p10 .el{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:8px;text-transform:uppercase;color:rgba(201,168,76,.55);margin-bottom:22px;}
-#p10 .bn{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,10vw,128px);color:var(--cream);letter-spacing:10px;line-height:.88;margin-bottom:18px;}
-#p10 .bn span{color:var(--gold);}
-#p10 .ed{width:90px;height:1px;background:var(--gold);margin:18px auto;}
-#p10 .eq{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,1.9vw,24px);font-style:italic;color:rgba(245,240,232,.68);max-width:460px;line-height:1.7;margin-bottom:36px;}
-#p10 .em{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.38);}
-#p10 .rb{margin-top:28px;padding:11px 30px;border:1px solid var(--gold);background:transparent;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);cursor:pointer;transition:all .3s;}
-#p10 .rb:hover{background:var(--gold);color:var(--ink);}
-#p10 .cb{position:absolute;bottom:28px;right:38px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:6px;color:rgba(201,168,76,.25);}
+#p10 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:brightness(.28) contrast(1.15);z-index:1;}
+#p10 .ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.72),rgba(26,15,0,.5));z-index:2;}
+#p10 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;padding:60px;text-align:center;}
+#p10 .el{font-size:9px;letter-spacing:8px;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:20px;}
+#p10 .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,124px);color:var(--cream);letter-spacing:10px;line-height:.86;margin-bottom:16px;}
+#p10 .big span{color:var(--gold);}
+#p10 .gline{width:80px;height:1px;background:var(--gold);margin:16px auto;}
+#p10 .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,1.85vw,23px);color:rgba(245,240,232,.65);max-width:440px;line-height:1.7;margin-bottom:32px;}
+#p10 .meta{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,168,76,.35);}
+#p10 .btn{margin-top:26px;padding:10px 28px;border:1px solid var(--gold);background:transparent;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);cursor:pointer;transition:all .3s;}
+#p10 .btn:hover{background:var(--gold);color:var(--ink);}
+#p10 .brand{position:absolute;bottom:24px;right:36px;font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:6px;color:rgba(201,168,76,.22);z-index:5;}
 </style>
 </head>
 <body>
-<div id="mag">
+<div id="stage">
 
-<!-- P1 COVER -->
-<div class="page" id="p1">
-  <div class="bg"></div><div class="gl"></div>
-  <div class="mast"><span class="mn">THE CORPORATE CHRONICLE</span><span class="ii">Volume I &nbsp;·&nbsp; Issue 2025 &nbsp;·&nbsp; Annual Edition</span></div>
-  <img class="ci" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/714824071_122103371415334369_957305961830374857_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=s1579x2048&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=gANLNXR1aRsQ7kNvwFm7KZp&_nc_oc=Ado-32U7ZCfE5HKlirRC7wNiR4quAX795b4yVJ_8UMnHIPxdP3Yz550gIujGoMzipcc&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=fkZ2RKwJYJQG85CRKcjq0g&_nc_ss=7b2a8&oh=00_Af-_nJhDYLhn3yq7nWhrttT2FpHPfBY7JN0LTypzfpIVcA&oe=6A2B85D7" alt=""/>
-  <div class="co"></div>
-  <div class="ct">
-    <span class="ctag ain">Man of the Year · Corporate Feature</span>
-    <div class="cname ain">NUZHAB<br/><span>HOSSAIN</span><br/>UDOY</div>
-    <div class="cdiv ain"></div>
-    <div class="csub ain">The visionary architect of modern corporate excellence — where ambition meets execution.</div>
-    <div class="ctgl ain">Leadership · Strategy · Legacy · Vision</div>
+<!-- PAGE 1: COVER -->
+<div class="pg" id="p1">
+  <div class="grid"></div>
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/714824071_122103371415334369_957305961830374857_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=s1579x2048&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=gANLNXR1aRsQ7kNvwFm7KZp&_nc_oc=Ado-32U7ZCfE5HKlirRC7wNiR4quAX795b4yVJ_8UMnHIPxdP3Yz550gIujGoMzipcc&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=fkZ2RKwJYJQG85CRKcjq0g&_nc_ss=7b2a8&oh=00_Af-_nJhDYLhn3yq7nWhrttT2FpHPfBY7JN0LTypzfpIVcA&oe=6A2B85D7" alt=""/>
+  <div class="fade"></div>
+  <div class="top">
+    <span class="mag-t">The Corporate Chronicle</span>
+    <span class="iss">Volume I &nbsp;·&nbsp; Annual Edition 2025</span>
+  </div>
+  <div class="body">
+    <span class="tag e1">Man of the Year · Corporate Feature</span>
+    <div class="name e2">NUZHAB<br/><span>HOSSAIN</span><br/>UDOY</div>
+    <div class="rule e3"></div>
+    <div class="sub e4">The visionary architect of modern corporate excellence — where ambition meets execution.</div>
+    <div class="kws e5">Leadership · Strategy · Legacy · Vision</div>
   </div>
   <div class="vol">CORPORATE CHRONICLE · ANNUAL EDITION 2025</div>
 </div>
 
-<!-- P2 LEADERSHIP -->
-<div class="page" id="p2">
-  <div class="tb"></div><div class="sb"></div>
-  <div class="ly">
-    <div class="lc">
-      <span class="sl ain">Chapter One · Leadership</span>
-      <div class="hl ain">The Art of<br/><em>Commanding</em><br/>the Room</div>
-      <div class="gr ain"></div>
-      <div class="bt ain">
-        <p>Leadership in the modern corporate arena is no longer about occupying the largest office or holding the highest title. It is about the quiet gravity of one's presence — the ability to enter a boardroom and shift its very atmosphere. Nuzhab Hossain Udoy embodies this principle with rare authenticity. His leadership style, refined through years of deliberate practice and intellectual rigor, draws from a deep well of strategic wisdom and human understanding.</p>
-        <div class="pq">"The measure of a leader is not in the decisions they make alone, but in the decisions they inspire others to make."</div>
-        <p>Corporate leadership demands more than operational competence. It requires psychological astuteness to read rooms, emotional intelligence to navigate crises, and visionary clarity to chart courses through uncertainty. Udoy's approach synthesizes these capacities into a coherent leadership philosophy that those around him describe as both demanding and deeply humane.</p>
-        <p>True corporate authority emerges not from hierarchy but from the consistent alignment between stated values and daily actions. Every decision, every communication, every relationship within an organization reflects the character of those at its helm. In this, Udoy has built a reputation not merely for competence but for integrity — a commodity rarer and more valuable than any market position.</p>
-      </div>
-    </div>
-    <div class="rc">
-      <div class="imf ain">
-        <img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/710688327_122103371271334369_8024289208616613441_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=37mwt49kH5UQ7kNvwFGd5cW&_nc_oc=AdquISN6cvIWv5FagxolrcZWQvt8j451EIAYN7MYrKvompp84eOHhJ5x_xIswn9MY5I&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af-PWL7MwsLI8Tf6PScVhymS6pneJLhMQJ3HWsIlv2k87Q&oe=6A2BA2A1" alt=""/>
-        <div class="imc">Nuzhab Hossain Udoy · 2025</div>
-      </div>
+<!-- PAGE 2: LEADERSHIP -->
+<div class="pg" id="p2">
+  <div class="accent-top"></div>
+  <div class="accent-left"></div>
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/710688327_122103371271334369_8024289208616613441_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=37mwt49kH5UQ7kNvwFGd5cW&_nc_oc=AdquISN6cvIWv5FagxolrcZWQvt8j451EIAYN7MYrKvompp84eOHhJ5x_xIswn9MY5I&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af-PWL7MwsLI8Tf6PScVhymS6pneJLhMQJ3HWsIlv2k87Q&oe=6A2BA2A1" alt=""/>
+  <div class="fade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter One · Leadership</span>
+    <div class="hl e2">The Art of<br/><em>Commanding</em><br/>the Room</div>
+    <div class="rule e3"></div>
+    <div class="body e4">
+      <p>Leadership in the modern corporate arena is no longer about occupying the largest office or holding the highest title. It is about the quiet gravity of one's presence — the ability to enter a boardroom and shift its very atmosphere. Nuzhab Hossain Udoy embodies this principle with rare authenticity. His leadership style, refined through years of deliberate practice, draws from a deep well of strategic wisdom and human understanding.</p>
+      <div class="pq">"The measure of a leader is not in the decisions they make alone, but in the decisions they inspire others to make."</div>
+      <p>Corporate leadership demands more than operational competence. It requires psychological astuteness to read rooms, emotional intelligence to navigate crises, and the visionary clarity to chart courses through uncertainty. Every decision reflects the character of those at the helm. In this, Udoy has built a reputation not merely for competence but for integrity — a commodity rarer than any market position.</p>
     </div>
   </div>
-  <div class="pn">02 / THE CORPORATE CHRONICLE</div>
+  <div class="pgn">02 · THE CORPORATE CHRONICLE</div>
 </div>
 
-<!-- P3 STRATEGY -->
-<div class="page" id="p3">
-  <div class="ab"></div>
-  <div class="ip ain">
-    <img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/715811822_122103371079334369_7022682434476040528_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=KuuFg0FBUmwQ7kNvwGLBDb6&_nc_oc=Adr5lmKd-ZGaWYvvt1ds68noZnKA2CM_nbRTVLyoRLmJDZe_gNDTaI13_dO0dqSS5Ik&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af9DpC6jTwmBp_nuS61LPyztCgPiuSKO8h3TvZdyieD4sA&oe=6A2B7CDE" alt=""/>
-  </div>
-  <div class="ta">
-    <span class="sl ain">Chapter Two · Strategy</span>
-    <div class="hl ain">Chess Moves in<br/>a <em>Corporate</em> World</div>
-    <div class="gr ain"></div>
-    <div class="bt ain">
-      <p>Strategy, at its most sophisticated, is the art of making the future feel inevitable. The corporate strategist does not merely react to market forces; he shapes them, bends them, sometimes creates them from seemingly nothing. Udoy approaches strategic thinking with the patience of a chess grandmaster and the bold calculation of a market architect.</p>
-      <p>In an era of unprecedented market volatility, holding a long-term vision while executing with short-term precision is perhaps the most valuable leadership trait. Organizations that survive disruption are those whose leaders can think simultaneously across multiple time horizons — seeing the next quarter and the next decade in the same glance.</p>
-      <p>Strategic clarity begins with an unflinching assessment of reality. The strategist demands honest maps before charting any course. From this foundation of clarity emerges the confidence to make bold moves while others hesitate, to exit positions while others hold, and to enter markets before they fully form.</p>
-      <p>The competitive landscape of modern business rewards those who understand that strategy is not a document produced annually but a living posture — a continuous renegotiation between ambition and circumstance, between what is desired and what is possible.</p>
+<!-- PAGE 3: STRATEGY -->
+<div class="pg" id="p3">
+  <div class="accent"></div>
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/715811822_122103371079334369_7022682434476040528_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=KuuFg0FBUmwQ7kNvwGLBDb6&_nc_oc=Adr5lmKd-ZGaWYvvt1ds68noZnKA2CM_nbRTVLyoRLmJDZe_gNDTaI13_dO0dqSS5Ik&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af9DpC6jTwmBp_nuS61LPyztCgPiuSKO8h3TvZdyieD4sA&oe=6A2B7CDE" alt=""/>
+  <div class="photo-border"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Two · Strategy</span>
+    <div class="hl e2">Chess Moves in<br/>a <em>Corporate</em> World</div>
+    <div class="rule e3"></div>
+    <div class="body e4">
+      <p>Strategy, at its most sophisticated, is the art of making the future feel inevitable. The corporate strategist does not merely react to market forces — he shapes them, bends them, sometimes creates them. Udoy approaches strategic thinking with the patience of a chess grandmaster and the bold calculation of a market architect.</p>
+      <p>Holding a long-term vision while executing with short-term precision is the most valuable leadership trait. Organizations that survive disruption are those whose leaders can think simultaneously across multiple time horizons — seeing the next quarter and the next decade in the same glance. Strategic clarity begins with an unflinching assessment of reality. From this foundation emerges the confidence to make bold moves while others hesitate.</p>
+      <p>The competitive landscape rewards those who understand that strategy is not an annual document but a living posture — a continuous renegotiation between ambition and circumstance, between what is desired and what is possible.</p>
     </div>
-    <div class="sr ain">
-      <div><div class="sn">360°</div><div class="slb">Strategic Vision</div></div>
-      <div><div class="sn">∞</div><div class="slb">Growth Mindset</div></div>
-      <div><div class="sn">01</div><div class="slb">Year to Watch</div></div>
+    <div class="stats e5">
+      <div><div class="sn">360°</div><div class="sl2">Vision</div></div>
+      <div><div class="sn">∞</div><div class="sl2">Growth</div></div>
+      <div><div class="sn">01</div><div class="sl2">To Watch</div></div>
     </div>
   </div>
 </div>
 
-<!-- P4 INNOVATION -->
-<div class="page" id="p4">
-  <div class="dc"></div>
-  <div class="fi ain">
-    <img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/720168615_122103370935334369_7902776408549756061_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aKW5UMZGnWMQ7kNvwGxalYn&_nc_oc=AdrXIkmrDQIvNUne9pyzvXFZ06XrXhwS1qMDwz5AnrWx3PWwSW1LcuJ5Revqsx9bKdQ&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af-sqwu11eVHUpwHDqGCTWphRIzKgZXWEzIoIdmfKQ2a6A&oe=6A2B7953" alt=""/>
-  </div>
-  <div class="tb2">
-    <span class="sl ain">Chapter Three · Innovation</span>
-    <div class="hl ain">Disrupting the<br/><em>Predictable</em></div>
-    <div class="ru ain"></div>
-    <div class="bt ain">
-      <p>Innovation is not the province of the young alone. It belongs to those who remain perpetually curious — who refuse to accept that any system, process, or paradigm is beyond improvement. The corporate innovator understands that disruption is not destruction; it is the creative reimagination of possibility within structures that matter most.</p>
-      <p>In Bangladesh and across emerging markets, the next generation of corporate leaders faces a unique challenge: building world-class organizations within infrastructures still being formed, competing globally while rooted locally, and innovating within constraints that would paralyze those accustomed to abundance.</p>
-      <p>Udoy navigates this terrain with a distinctive blend of intellectual rigor and practical vision. His approach to innovation draws from diverse fields — economics, systems theory, organizational psychology — synthesizing insights into actionable frameworks that colleagues describe as both original and immediately applicable.</p>
-      <p>The most powerful innovations do not always announce themselves loudly. Often they are quiet reconfigurations — a process made more elegant, a relationship made more intentional, a decision made more systematically.</p>
+<!-- PAGE 4: INNOVATION -->
+<div class="pg" id="p4">
+  <div class="diag"></div>
+  <img class="photo" src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/720168615_122103370935334369_7902776408549756061_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aKW5UMZGnWMQ7kNvwGxalYn&_nc_oc=AdrXIkmrDQIvNUne9pyzvXFZ06XrXhwS1qMDwz5AnrWx3PWwSW1LcuJ5Revqsx9bKdQ&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=qeA2QcWWhBFuwmr1tS7r9Q&_nc_ss=7b2a8&oh=00_Af-sqwu11eVHUpwHDqGCTWphRIzKgZXWEzIoIdmfKQ2a6A&oe=6A2B7953" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Three · Innovation</span>
+    <div class="hl e2">Disrupting the<br/><em>Predictable</em></div>
+    <div class="rule e3"></div>
+    <div class="body e4">
+      <p>Innovation belongs to those who remain perpetually curious — who refuse to accept that any system, process, or paradigm is beyond improvement. The corporate innovator understands that disruption is not destruction; it is the creative reimagination of possibility within structures that matter most.</p>
+      <p>In Bangladesh and across emerging markets, the next generation of corporate leaders faces a unique challenge: building world-class organizations within infrastructures still being formed, competing globally while rooted locally. Udoy navigates this terrain with a distinctive blend of intellectual rigor and practical vision. His approach draws from diverse fields — economics, systems theory, organizational psychology — synthesizing insights into actionable frameworks colleagues describe as both original and immediately applicable.</p>
+      <p>The most powerful innovations are often quiet reconfigurations — a process made more elegant, a relationship made more intentional, a decision made more systematically. Cumulative innovations of this kind, pursued relentlessly, produce organizations capable of competing at the highest levels.</p>
     </div>
   </div>
-  <div class="bbt ain">
-    <div class="bbq">"Disruption begins in the mind before it appears in the market."</div>
-    <div class="bba">— Nuzhab Hossain Udoy</div>
+  <div class="qblock e5">
+    <div class="q">"Disruption begins in the mind before it appears in the market."</div>
+    <div class="qa">— Nuzhab Hossain Udoy</div>
   </div>
 </div>
 
-<!-- P5 CULTURE -->
-<div class="page" id="p5">
-  <div class="bm"></div>
-  <div class="ly">
-    <div class="il ain">
-      <img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/715691411_122103370785334369_5643854978827252182_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=mrD9g1gTUToQ7kNvwFMKmcU&_nc_oc=Adq27-ywRaiBtIgryCnTz_oPSMbVTmdv1ODAHjaLKbu6GyWnl2zUw4WEYbPhIt3KOe0&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af_6mIIIS-PWMwQ6L5blWk-l7grxSjiJbOvZ358yT8IQ9A&oe=6A2B9F96" alt=""/>
+<!-- PAGE 5: CULTURE -->
+<div class="pg" id="p5">
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/715691411_122103370785334369_5643854978827252182_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=mrD9g1gTUToQ7kNvwFMKmcU&_nc_oc=Adq27-ywRaiBtIgryCnTz_oPSMbVTmdv1ODAHjaLKbu6GyWnl2zUw4WEYbPhIt3KOe0&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af_6mIIIS-PWMwQ6L5blWk-l7grxSjiJbOvZ358yT8IQ9A&oe=6A2B9F96" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Four · Culture</span>
+    <div class="hl e2">Building<br/><em>Organizations</em><br/>That Endure</div>
+    <div class="rule e3"></div>
+    <div class="body e4">
+      <p>Corporate culture is the invisible architecture of every organization. It determines how decisions are made in the absence of explicit rules, how people treat each other under pressure, and whether talent chooses to stay or depart. Leaders who underestimate culture find that structural interventions fail — because culture, not structure, is the actual operating system of any organization.</p>
+      <p>Building a culture of excellence requires attention to both the mundane and the profound. The way a meeting begins, the questions a leader asks, the behaviors tolerated in difficult moments — these small signals accumulate into the atmosphere that either enables or inhibits peak performance.</p>
     </div>
-    <div class="cr">
-      <span class="sl ain">Chapter Four · Culture</span>
-      <div class="hl ain">Building<br/><em>Organizations</em><br/>That Endure</div>
-      <div class="ru ain"></div>
-      <div class="bt ain">
-        <p>Corporate culture is the invisible architecture of every organization. It determines how decisions are made in the absence of explicit rules, how people treat each other in moments of pressure, and whether talent chooses to stay or depart. Leaders who underestimate culture consistently find that structural interventions fail to produce expected results — because culture, not structure, is the actual operating system of any organization.</p>
-        <p>Building a culture of excellence requires simultaneous attention to the mundane and the profound. The way a meeting begins, the questions a leader asks, the behaviors tolerated in difficult moments — these small signals accumulate into the cultural atmosphere that either enables or inhibits peak performance.</p>
-      </div>
-      <div class="fl ain">
-        <div class="fi2"><div class="fd"></div><div class="ft">Psychological safety as the foundation of high-performance teams</div></div>
-        <div class="fi2"><div class="fd"></div><div class="ft">Accountability systems that empower rather than surveill</div></div>
-        <div class="fi2"><div class="fd"></div><div class="ft">Feedback cultures that accelerate individual and collective growth</div></div>
-        <div class="fi2"><div class="fd"></div><div class="ft">Purpose-driven missions that transcend transactional employment</div></div>
-      </div>
+    <div class="list e5">
+      <div class="li"><div class="dot2"></div><div class="lt">Psychological safety as the foundation of high-performance teams</div></div>
+      <div class="li"><div class="dot2"></div><div class="lt">Accountability systems that empower rather than surveill</div></div>
+      <div class="li"><div class="dot2"></div><div class="lt">Feedback cultures that accelerate individual and collective growth</div></div>
+      <div class="li"><div class="dot2"></div><div class="lt">Purpose-driven missions that transcend transactional employment</div></div>
     </div>
   </div>
 </div>
 
-<!-- P6 FINANCE -->
-<div class="page" id="p6">
-  <div class="tb"></div>
-  <div class="fbi ain">
-    <img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/716886181_122103370665334369_7681496017240517285_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=i2gPlSuDGecQ7kNvwH1RXIK&_nc_oc=AdrjM4NFn_kzhRJwIbNCRYyY2FPD8yDuCE839v2kcDwBBBKifjg_2sJDF67styPz11k&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af9sMWuuSgEehUqDejzKQ8KdH6Mj13OvtfhGmzJTGyeXrw&oe=6A2B9149" alt=""/>
-  </div>
-  <div class="tz">
-    <span class="sl ain">Chapter Five · Finance</span>
-    <div class="hl ain">The Grammar of<br/><em>Capital</em> &amp; Value</div>
-    <div class="ru ain"></div>
-    <div class="bt ain">
-      <p>Financial acuity is the grammar of corporate leadership. Without it, even the most inspiring vision remains a wish rather than a plan. The ability to read financial statements not merely as accounting documents but as narratives of organizational health — revealing inefficiencies, opportunities, and risks that no dashboard fully captures — distinguishes leaders who create lasting value.</p>
-      <p>Modern corporate finance operates at the intersection of quantitative rigor and qualitative judgment. The numbers themselves are merely the beginning of understanding. What they represent — human decisions, market dynamics, competitive positioning, operational capacity — demands interpretation that no algorithm can fully supply.</p>
-      <p>Udoy's grounding in real estate and economics provides him with a particularly useful lens for understanding value creation. Real assets, capital flows, market cycles, and valuation frameworks constitute a sophisticated toolkit that translates powerfully across industries. The principles underlying property valuation mirror those of corporate valuation in ways that sharpen rather than narrow analytical thinking.</p>
-      <p>Capital allocation, perhaps the most consequential decision set available to corporate leaders, demands both analytical precision and strategic courage. The willingness to redeploy capital from comfortable but declining activities toward uncertain but promising ones defines companies that compound value over decades.</p>
+<!-- PAGE 6: FINANCE -->
+<div class="pg" id="p6">
+  <div class="gold-bar"></div>
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/716886181_122103370665334369_7681496017240517285_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=i2gPlSuDGecQ7kNvwH1RXIK&_nc_oc=AdrjM4NFn_kzhRJwIbNCRYyY2FPD8yDuCE839v2kcDwBBBKifjg_2sJDF67styPz11k&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af9sMWuuSgEehUqDejzKQ8KdH6Mj13OvtfhGmzJTGyeXrw&oe=6A2B9149" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Five · Finance</span>
+    <div class="hl e2">The Grammar of<br/><em>Capital</em> &amp; Value</div>
+    <div class="rule e3"></div>
+    <div class="body e4">
+      <p>Financial acuity is the grammar of corporate leadership. Without it, even the most inspiring vision remains a wish. The ability to read financial statements not merely as accounting documents but as narratives of organizational health — revealing inefficiencies, opportunities, and risks — distinguishes leaders who create lasting value from those who simply manage existing structures.</p>
+      <p>Modern corporate finance operates at the intersection of quantitative rigor and qualitative judgment. What the numbers represent — human decisions, market dynamics, competitive positioning — demands interpretation that no algorithm can fully supply. Udoy's grounding in real estate and economics provides a lens for understanding value creation that translates powerfully across industries.</p>
+      <p>Capital allocation demands both analytical precision and strategic courage. The willingness to redeploy capital from comfortable but declining activities toward uncertain but promising ones defines companies that compound value over decades rather than those that optimize for the quarter ahead.</p>
     </div>
-    <div class="hb ain">
-      <div class="hbt">"Numbers tell you where you've been. Strategy tells you where you're going. The leader's job is to bridge the two with wisdom."</div>
+    <div class="hbox e5">
+      <div class="hq">"Numbers tell you where you've been. Strategy tells you where you're going. Wisdom bridges the two."</div>
     </div>
   </div>
 </div>
 
-<!-- P7 GLOBAL -->
-<div class="page" id="p7">
-  <div class="itr ain">
-    <img src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/719475820_122103370503334369_1856980490825457322_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=FY9sDIoDnIQQ7kNvwE3ZYcy&_nc_oc=AdoWl6jWsD6VGFe9UlCno-B2teUTqIqb3kDuKA1I4N4mMv-mkQpuh0mV9T3UpVMbVis&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af-FNmfls3EFnx30Nv87vN6t2YHQirgaNuF_8vx6AcvvTQ&oe=6A2B81AD" alt=""/>
-  </div>
-  <div class="tbl">
-    <span class="sl ain">Chapter Six · Global Perspective</span>
-    <div class="hl ain">Thinking<br/><em>Globally,</em><br/>Acting Precisely</div>
-    <div class="ru ain"></div>
-    <div class="bt ain">
+<!-- PAGE 7: GLOBAL -->
+<div class="pg" id="p7">
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/719475820_122103370503334369_1856980490825457322_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=FY9sDIoDnIQQ7kNvwE3ZYcy&_nc_oc=AdoWl6jWsD6VGFe9UlCno-B2teUTqIqb3kDuKA1I4N4mMv-mkQpuh0mV9T3UpVMbVis&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=XCetyTr1P81dtTkYBIkoHQ&_nc_ss=7b2a8&oh=00_Af-FNmfls3EFnx30Nv87vN6t2YHQirgaNuF_8vx6AcvvTQ&oe=6A2B81AD" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Six · Global</span>
+    <div class="hl e2">Thinking<br/><em>Globally,</em><br/>Acting Precisely</div>
+    <div class="rule e3"></div>
+    <div class="body e4">
       <p>The global corporate landscape has never been more interconnected or more fragmented simultaneously. Geopolitical shifts, supply chain vulnerabilities, currency volatility, and regulatory divergence create a complexity that demands leaders capable of holding multiple worldviews without losing the thread of their own strategic intent.</p>
-      <p>Bangladesh occupies a fascinating position in the emerging global order. As one of the world's fastest-growing economies, it has demonstrated that disciplined fundamentals — competitive manufacturing, demographic dividends, improving governance — can produce sustained development even in resource-constrained environments. Corporate leaders emerging from this context carry a resilience that often outperforms those shaped by more comfortable conditions.</p>
-      <p>Understanding the geopolitical dimensions of corporate strategy has become an essential competency. Trade relationships, international regulatory frameworks, technological sovereignty, and cross-border capital flows now intersect with business decisions in ways that were inconceivable a generation ago.</p>
+      <p>Bangladesh occupies a fascinating position in the emerging global order. As one of the world's fastest-growing economies, it has demonstrated that disciplined fundamentals — competitive manufacturing, demographic dividends, improving governance — can produce sustained development even under resource constraints. Leaders emerging from this context carry a resilience that often outperforms those shaped by more comfortable conditions.</p>
       <p>Udoy's broad intellectual curiosity — spanning economics, systems theory, political economy, and organizational behavior — equips him with the cross-disciplinary perspective that global corporate leadership increasingly demands. The synthesizing mind is the most valuable mind in a complex world.</p>
     </div>
   </div>
-  <div class="bs">
-    <div class="tk">VISION · STRATEGY · EXCELLENCE · NUZHAB HOSSAIN UDOY · THE CORPORATE CHRONICLE · LEADERSHIP · INNOVATION · &nbsp;&nbsp; VISION · STRATEGY · EXCELLENCE · NUZHAB HOSSAIN UDOY · THE CORPORATE CHRONICLE · LEADERSHIP · INNOVATION ·&nbsp;&nbsp;</div>
+  <div class="ticker-wrap">
+    <div class="ticker">VISION · STRATEGY · EXCELLENCE · NUZHAB HOSSAIN UDOY · THE CORPORATE CHRONICLE · LEADERSHIP · INNOVATION · &nbsp;&nbsp; VISION · STRATEGY · EXCELLENCE · NUZHAB HOSSAIN UDOY · THE CORPORATE CHRONICLE ·&nbsp;&nbsp;</div>
   </div>
 </div>
 
-<!-- P8 CHARACTER -->
-<div class="page" id="p8">
-  <div class="fbl ain">
-    <img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/715811827_122103370395334369_7661942091838566571_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=M7q9iwf0isgQ7kNvwEidNVK&_nc_oc=AdqfQHvf3UWYFM0G-vHcWdFgpn5beMi7Nb4xHHQjweTus9Cd_bkqjh-ysV-81Kj0uuw&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=3_aHZqyf-hTUS1DhiE9UGQ&_nc_ss=7b2a8&oh=00_Af-KfzeBGxXWc4T_w3f51AyWdoRhXfvg1UZJIOg9E4YM4g&oe=6A2B8C3F" alt=""/>
-  </div>
-  <div class="ts">
-    <span class="sl ain">Chapter Seven · Character</span>
-    <div class="hl ain">The Man<br/>Behind the<br/><em>Mission</em></div>
-    <div class="ru ain"></div>
-    <div class="bt ain">
+<!-- PAGE 8: CHARACTER -->
+<div class="pg" id="p8">
+  <img class="photo" src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/715811827_122103370395334369_7661942091838566571_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=M7q9iwf0isgQ7kNvwEidNVK&_nc_oc=AdqfQHvf3UWYFM0G-vHcWdFgpn5beMi7Nb4xHHQjweTus9Cd_bkqjh-ysV-81Kj0uuw&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=3_aHZqyf-hTUS1DhiE9UGQ&_nc_ss=7b2a8&oh=00_Af-KfzeBGxXWc4T_w3f51AyWdoRhXfvg1UZJIOg9E4YM4g&oe=6A2B8C3F" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Seven · Character</span>
+    <div class="hl e2">The Man<br/>Behind the<br/><em>Mission</em></div>
+    <div class="rule e3"></div>
+    <div class="body e4">
       <p>Behind every corporate achievement is a human being — shaped by experiences, relationships, failures, and insights that no resume captures. The professional identity of a leader is only the visible surface of a far more complex person, whose full depth influences everything about how he leads, thinks, and creates.</p>
-      <p>Nuzhab Hossain Udoy's intellectual breadth is striking. His interests span real estate economics, Islamic economic philosophy, educational reform, geopolitics, and organizational systems — a combination that suggests not dilettantism but genuine synthesis. The capacity to draw connections across disparate domains is increasingly recognized as one of the highest forms of cognitive intelligence in complex environments.</p>
-      <p>His engagement with ideas is characteristically thorough — not the shallow consumption of headlines but the deep reading of systems, the patient mapping of structures, the careful interrogation of assumptions. Those who know him describe an individual whose external ambition is matched by an equally serious internal life.</p>
-      <p>Character is not what we display in favorable circumstances; it is what remains constant under pressure, in failure, in the moments when compromise would be easy and integrity would be costly.</p>
+      <p>Nuzhab Hossain Udoy's intellectual breadth is striking. His interests span real estate economics, Islamic economic philosophy, educational reform, geopolitics, and organizational systems — a combination suggesting genuine synthesis. The capacity to draw connections across disparate domains is increasingly recognized as one of the highest forms of cognitive intelligence in complex environments.</p>
+      <p>His engagement with ideas is characteristically thorough — not the shallow consumption of headlines but the deep reading of systems, the patient mapping of structures, the careful interrogation of assumptions. Character is not what we display in favorable circumstances; it is what remains constant under pressure.</p>
     </div>
-    <div class="tl ain">"Character is the only résumé that survives the test of time."</div>
+    <div class="tl e5">"Character is the only résumé that survives the test of time."</div>
   </div>
 </div>
 
-<!-- P9 LEGACY -->
-<div class="page" id="p9">
-  <div class="bg"></div>
-  <div class="imf ain">
-    <img src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/719519315_122103370263334369_8131679706023829815_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yKfuriIggq8Q7kNvwHrB4QX&_nc_oc=AdpByX24PbYKCbXfuHveQodM4XcbVC0mDzlr3BMCiYPFJ0roUtS2TXEANvjn5RtIjHc&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=3_aHZqyf-hTUS1DhiE9UGQ&_nc_ss=7b2a8&oh=00_Af__b-Ehh8GZd1fLQIhtVMtw0sWIyn1JvNxp9E3aBdq9rg&oe=6A2B8CBA" alt=""/>
-  </div>
-  <div class="tt">
-    <span class="sl ain">Chapter Eight · Legacy</span>
-    <div class="hl ain">What Will<br/>Remain When<br/><em>Tomorrow</em> Comes</div>
-    <div class="gline ain"></div>
-    <div class="sub ain">On the architecture of lasting impact in a world that forgets quickly</div>
-    <div class="para ain">
+<!-- PAGE 9: LEGACY -->
+<div class="pg" id="p9">
+  <img class="photo" src="https://scontent.fdac5-2.fna.fbcdn.net/v/t39.30808-6/719519315_122103370263334369_8131679706023829815_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yKfuriIggq8Q7kNvwHrB4QX&_nc_oc=AdpByX24PbYKCbXfuHveQodM4XcbVC0mDzlr3BMCiYPFJ0roUtS2TXEANvjn5RtIjHc&_nc_zt=23&_nc_ht=scontent.fdac5-2.fna&_nc_gid=3_aHZqyf-hTUS1DhiE9UGQ&_nc_ss=7b2a8&oh=00_Af__b-Ehh8GZd1fLQIhtVMtw0sWIyn1JvNxp9E3aBdq9rg&oe=6A2B8CBA" alt=""/>
+  <div class="pfade"></div>
+  <div class="content">
+    <span class="sl e1">Chapter Eight · Legacy</span>
+    <div class="hl e2">What Will<br/>Remain When<br/><em>Tomorrow</em> Comes</div>
+    <div class="gline e3"></div>
+    <div class="sub e4">On the architecture of lasting impact in a world that forgets quickly</div>
+    <div class="para e5">
       <p>Legacy is the residue of purpose, accumulated across years of consequential choices made with integrity. It is not primarily about monuments or market capitalizations, though great leaders often leave both. It is about whether the organizations, relationships, and ideas one touched were made better, stronger, and more capable of continuing to grow after one's direct influence has passed.</p>
-      <p>In emerging economies, corporate legacy carries particular weight. When businesses operate with genuine integrity in markets where shortcuts are normalized, they shift expectations. They demonstrate what is possible, raise the standard for competitors and partners alike, and contribute to the gradual institutional development that separates thriving economies from stagnating ones. The legacy that Udoy is building — through his intellectual work, professional engagement, and investment in ideas that outlast any particular project — reflects an understanding that the deepest form of corporate success is civilizational rather than merely financial.</p>
-      <p>Those who will matter in twenty years are already deciding today what they stand for, what they refuse, and what kind of leader they intend to become. In this, preparation and character are not separate from professional success but are, in the deepest sense, identical to it.</p>
+      <p>In emerging economies, corporate legacy carries particular weight. When businesses operate with genuine integrity in markets where shortcuts are normalized, they shift expectations. They demonstrate what is possible, raise the standard for competitors and partners alike, and contribute to the gradual institutional development that separates thriving economies from stagnating ones.</p>
+      <p>Those who will matter in twenty years are already deciding today what they stand for, what they refuse, and what kind of leader they intend to become. In this, preparation and character are not separate from professional success — they are, in the deepest sense, identical to it.</p>
     </div>
   </div>
-  <div class="bl">The Corporate Chronicle · Annual Edition</div>
-  <div class="br">Page 09 · Legacy</div>
-</div>
-
-<!-- P10 BACK COVER -->
-<div class="page" id="p10">
-  <img class="bgi" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/716009935_122103369333334369_8150705184025335788_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=7RX0O-KqI78Q7kNvwE9CrgT&_nc_oc=AdqDj7-bR7cTz_DmKJNnJyVhbV8dsminRUBS09Bcm7Gr1GkCXYrMJPrWGMmlwptYp_g&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=6RAYrlScW4-64MuxtKxoww&_nc_ss=7b2a8&oh=00_Af9-5OzhUMqyyT5D5fhq9oO64udFUPsLiz6KTWvrJNpt6Q&oe=6A2B9044" alt=""/>
-  <div class="ov"></div>
-  <div class="cc">
-    <div class="el ain">The Corporate Chronicle · Fin</div>
-    <div class="bn ain">N<span>U</span>ZHAB<br/><span>UDOY</span></div>
-    <div class="ed ain"></div>
-    <div class="eq ain">"The greatest corporate achievement is not what you build, but who you become in the building of it."</div>
-    <div class="em ain">Visionary · Strategist · Leader · 2025</div>
-    <button class="rb ain" onclick="goTo(0)">&#8593; Back to Cover</button>
+  <div class="footer">
+    <span>The Corporate Chronicle · Annual Edition</span>
+    <span>Page 09 · Legacy</span>
   </div>
-  <div class="cb">THE CORPORATE CHRONICLE</div>
 </div>
 
+<!-- PAGE 10: BACK COVER -->
+<div class="pg" id="p10">
+  <img class="photo" src="https://scontent.fdac5-1.fna.fbcdn.net/v/t39.30808-6/716009935_122103369333334369_8150705184025335788_n.jpg?stp=dst-jpg_tt6&cstp=mx1579x2048&ctp=p526x296&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=7RX0O-KqI78Q7kNvwE9CrgT&_nc_oc=AdqDj7-bR7cTz_DmKJNnJyVhbV8dsminRUBS09Bcm7Gr1GkCXYrMJPrWGMmlwptYp_g&_nc_zt=23&_nc_ht=scontent.fdac5-1.fna&_nc_gid=6RAYrlScW4-64MuxtKxoww&_nc_ss=7b2a8&oh=00_Af9-5OzhUMqyyT5D5fhq9oO64udFUPsLiz6KTWvrJNpt6Q&oe=6A2B9044" alt=""/>
+  <div class="ov"></div>
+  <div class="center">
+    <div class="el e1">The Corporate Chronicle · Fin</div>
+    <div class="big e2">N<span>U</span>ZHAB<br/><span>UDOY</span></div>
+    <div class="gline e3"></div>
+    <div class="quote e4">"The greatest corporate achievement is not what you build, but who you become in the building of it."</div>
+    <div class="meta e5">Visionary · Strategist · Leader · 2025</div>
+    <button class="btn e6" id="restart">&#8593; Back to Cover</button>
+  </div>
+  <div class="brand">THE CORPORATE CHRONICLE</div>
 </div>
 
-<div id="dots"></div>
-<div id="hint"><span>Scroll</span><div class="arr"></div></div>
+</div><!-- end #stage -->
+
+<div id="nav"></div>
+<div id="shint"><span>Scroll</span><div class="arw"></div></div>
 
 <script>
-const TOTAL = 10;
-let cur = 0, busy = false;
-const pgs = Array.from(document.querySelectorAll('.page'));
-const dotsEl = document.getElementById('dots');
-const hintEl = document.getElementById('hint');
+(function(){
+  const TOTAL = 10;
+  const ANIM_MS = 720; // must match CSS transition duration
 
-// build dots
-pgs.forEach((_,i)=>{
-  const d=document.createElement('div');
-  d.className='dot'+(i===0?' on':'');
-  d.onclick=()=>goTo(i);
-  dotsEl.appendChild(d);
-});
+  // All pages indexed 0..9
+  const pages = Array.from(document.querySelectorAll('.pg'));
+  const navEl  = document.getElementById('nav');
+  const hint   = document.getElementById('shint');
 
-function setDots(){
-  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
-}
+  let current = 0;
+  let locked  = false; // true while transition is running
 
-function triggerAnim(el){
-  el.querySelectorAll('.ain').forEach((e,i)=>{
-    e.style.animation='none';
-    e.offsetHeight;
-    e.style.animation='';
-    e.style.animationDelay=(0.08+i*0.09)+'s';
-    e.style.animationFillMode='both';
-    e.style.animationDuration='0.7s';
-    e.style.animationTimingFunction='ease';
-    e.style.animationName='fsu';
+  // ── Build nav dots ──────────────────────────────────────────
+  pages.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'nd' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => navigate(i));
+    navEl.appendChild(d);
   });
-}
 
-function goTo(next){
-  if(busy||next===cur||next<0||next>=TOTAL)return;
-  busy=true;
-  const prev=cur; cur=next;
-  const pEl=pgs[prev], nEl=pgs[next];
-  const down=next>prev;
+  // ── Initial state: page 0 is CURRENT, rest are below ────────
+  pages.forEach((p, i) => {
+    p.classList.remove('CURRENT','ABOVE','ENTER');
+    if (i === 0) {
+      p.classList.add('CURRENT');
+      // Fire entry animation for first page immediately
+      requestAnimationFrame(() => p.classList.add('ENTER'));
+    }
+    // others default to translateY(100%) via CSS default
+  });
 
-  nEl.style.transition='none';
-  nEl.style.transform=down?'translateY(100%)':'translateY(-100%)';
-  nEl.style.opacity=down?'0':'1';
-  nEl.style.zIndex='4';
-  pEl.style.zIndex='3';
-  nEl.offsetHeight;
+  // ── Core navigation function ─────────────────────────────────
+  function navigate(next) {
+    if (locked) return;
+    if (next < 0 || next >= TOTAL) return;
+    if (next === current) return;
 
-  const ease='cubic-bezier(0.77,0,0.175,1)';
-  nEl.style.transition=`transform 0.88s ${ease}, opacity 0.88s ease`;
-  pEl.style.transition=`transform 0.88s ${ease}, opacity 0.88s ease`;
-  nEl.style.transform='translateY(0)';
-  nEl.style.opacity='1';
-  pEl.style.transform=down?'translateY(-6%)':'translateY(6%)';
-  pEl.style.opacity='0.3';
+    locked = true;
 
-  setTimeout(()=>{
-    pEl.style.transform=down?'translateY(-100%)':'translateY(100%)';
-    pEl.style.opacity='0';
-    pEl.style.zIndex='1';
-  },200);
+    const prev    = current;
+    const goingDown = next > prev;
+    const prevEl  = pages[prev];
+    const nextEl  = pages[next];
 
-  setTimeout(()=>{
-    busy=false;
-    setDots();
-    hintEl.style.opacity=cur===TOTAL-1?'0':'1';
-    triggerAnim(nEl);
-  },920);
-}
+    // Remove ENTER from all to reset animations
+    pages.forEach(p => p.classList.remove('ENTER'));
 
-// init
-pgs.forEach((p,i)=>{
-  if(i!==0){p.style.transform='translateY(100%)';p.style.opacity='0';p.style.zIndex='1';}
-  else{p.style.zIndex='2';triggerAnim(p);}
-});
+    // Position the incoming page: if going down it comes from below (default, no class needed),
+    // if going up it must come from above.
+    if (goingDown) {
+      // nextEl is already at translateY(100%) (no class = below), nothing to do
+      nextEl.classList.remove('CURRENT','ABOVE');
+    } else {
+      // nextEl should come from above
+      nextEl.classList.remove('CURRENT');
+      nextEl.classList.add('ABOVE');
+    }
 
-// wheel
-let lastT=0,acc=0;
-window.addEventListener('wheel',e=>{
-  e.preventDefault();
-  const now=Date.now();
-  if(now-lastT>1100)acc=0;
-  lastT=now;acc+=e.deltaY;
-  if(Math.abs(acc)>=55){const d=acc>0?1:-1;acc=0;goTo(cur+d);}
-},{passive:false});
+    // Force a reflow so the browser registers the start position before we add transition
+    nextEl.getBoundingClientRect();
 
-// touch
-let ty=0,tt=0;
-window.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tt=Date.now();},{passive:true});
-window.addEventListener('touchend',e=>{
-  const dy=ty-e.changedTouches[0].clientY,dt=Date.now()-tt;
-  if(Math.abs(dy)>40&&dt<500)goTo(cur+(dy>0?1:-1));
-},{passive:true});
+    // Now trigger transitions:
+    // Incoming page → CURRENT (translateY(0))
+    nextEl.classList.add('CURRENT');
+    if (!goingDown) nextEl.classList.remove('ABOVE');
 
-// keyboard
-window.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();goTo(cur+1);}
-  if(e.key==='ArrowUp'){e.preventDefault();goTo(cur-1);}
-});
+    // Outgoing page moves in the opposite direction:
+    if (goingDown) {
+      prevEl.classList.remove('CURRENT');
+      prevEl.classList.add('ABOVE');
+    } else {
+      prevEl.classList.remove('CURRENT');
+      // default (no class) = below = translateY(100%)
+    }
+
+    current = next;
+    updateDots();
+    hint.style.opacity = current === TOTAL - 1 ? '0' : '1';
+
+    // After transition completes, fire entry animations and unlock
+    setTimeout(() => {
+      nextEl.classList.add('ENTER');
+      locked = false;
+    }, ANIM_MS + 20);
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.nd').forEach((d, i) => {
+      d.classList.toggle('on', i === current);
+    });
+  }
+
+  // ── Wheel handler: one event = one page, no accumulation bugs ──
+  let wheelCooldown = false;
+  window.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    if (wheelCooldown || locked) return;
+    wheelCooldown = true;
+    // Small timeout prevents multiple rapid fires from trackpad momentum
+    setTimeout(() => { wheelCooldown = false; }, ANIM_MS + 80);
+    navigate(current + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  // ── Touch handler ─────────────────────────────────────────────
+  let touchY = null;
+  window.addEventListener('touchstart', (e) => {
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    if (touchY === null) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    touchY = null;
+    if (Math.abs(dy) < 40) return;
+    navigate(current + (dy > 0 ? 1 : -1));
+  }, { passive: true });
+
+  // ── Keyboard ──────────────────────────────────────────────────
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); navigate(current + 1); }
+    if (e.key === 'ArrowUp')                    { e.preventDefault(); navigate(current - 1); }
+  });
+
+  // ── Restart button ────────────────────────────────────────────
+  document.getElementById('restart').addEventListener('click', () => navigate(0));
+
+})();
 </script>
 </body>
 </html>
